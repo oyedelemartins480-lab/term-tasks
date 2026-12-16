@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "term-tasks"
+version = "0.1.0"
+description = "A small, fast task list that lives in your terminal"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Martins Oyedele" }]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/oyedelemartins480-lab/term-tasks"
+
+[project.scripts]
+t = "term_tasks.cli:main"
+
+[tool.setuptools]
+packages = ["term_tasks"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

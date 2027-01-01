@@ -66,3 +66,8 @@ def test_errors_are_friendly(t):
     assert t("add", "@tag")[0] == 1
     assert "can't read" in t("add", "x", "due:someday")[1]
     assert "Nothing to do" in t()[1]
+
+
+def test_absurdly_far_dates_are_refused_politely(t):
+    code, out = t("add", "x", "due:+999999999d")
+    assert code == 1 and "too far" in out

@@ -17,7 +17,10 @@ def parse_due(text: str, today: date) -> date:
         ahead = (DAYS.index(t[:3]) - today.weekday()) % 7
         return today + timedelta(days=ahead or 7)  # "fri" said on a Friday means next week
     if t.startswith("+") and t[1:-1].isdigit() and t[-1] in "dw":
-        return today + timedelta(days=int(t[1:-1]) * (7 if t[-1] == "w" else 1))
+        try:
+            return today + timedelta(days=int(t[1:-1]) * (7 if t[-1] == "w" else 1))
+        except OverflowError:
+            raise ValueError(f"'{text}' is too far in the future") from None
     try:
         return date.fromisoformat(t)
     except ValueError:
